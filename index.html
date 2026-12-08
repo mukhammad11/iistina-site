@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F9F9F6">
+  <meta name="description" content="ИИстина — учебный проект о языковых особенностях текста и внимательном чтении.">
+  <title>ИИстина — о том, как устроен текст</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">И</span><span>Истина</span></a>
+    <nav id="nav"><a href="#detector">Детектор</a><a href="#trainer">Тренажёр</a><a href="#test">Тест</a><a href="#download">Приложение</a></nav>
+    <a class="nav-cta" href="#detector">Начать проверку <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> ИНСТРУМЕНТ ДЛЯ КРИТИЧЕСКОГО ЧТЕНИЯ</div>
+        <h1>Понимай,<br>как написан <span>текст.</span></h1>
+        <p class="hero-lead">«ИИстина» помогает внимательнее читать тексты, замечать особенности письма и разбираться, чем отличаются разные стили.</p>
+        <div class="hero-actions"><a class="btn primary" href="#detector">Проверить текст <span>→</span></a><a class="btn ghost" href="#trainer">Попробовать тренажёр</a></div>
+        <div class="hero-note"><span class="mini-icon">✳</span> Не делаем поспешных выводов — показываем, на что стоит обратить внимание.</div>
+      </div>
+      <div class="hero-art" aria-label="Декоративная иллюстрация анализа текста">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="core"><span class="core-a">И</span><span class="core-caption">АНАЛИЗ<br>ТЕКСТА</span></div>
+        <div class="float-card card-top"><span class="tiny-label">ПРИЗНАКИ ТЕКСТА</span><strong>9 <small>признаков</small></strong><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="float-card card-bottom"><span class="status-dot"></span><span>Анализ без обученной модели</span><b>РАБОТАЕТ ЛОКАЛЬНО</b></div>
+        <div class="spark spark-a">✳</div><div class="spark spark-b">＋</div>
+      </div>
+    </section>
+
+    <section class="feature-strip"><div><b>01</b><span>Понятный анализ</span></div><div><b>02</b><span>Практика на примерах</span></div><div><b>03</b><span>Результат и разбор</span></div><div><b>04</b><span>приложение для телефона</span></div></section>
+
+    <section class="section tool-section" id="detector">
+      <div class="section-heading"><div><div class="eyebrow">01 / ДЕТЕКТОР</div><h2>Посмотрим на <span>языковые признаки.</span></h2></div><p>Добавь текст, и мы разберём его по девяти языковым особенностям. Результат можно будет изучить подробнее.</p></div>
+      <div class="detector-layout">
+        <div class="panel input-panel"><div class="panel-head"><div><span class="panel-kicker">ТЕКСТ ДЛЯ АНАЛИЗА</span><h3>Текст для проверки</h3></div><span class="counter" id="wordCount">0 слов</span></div>
+          <textarea id="textInput" placeholder="Вставь сюда текст для проверки…" spellcheck="false"></textarea>
+          <div class="url-import">
+            <label for="urlInput">Или загрузи текст со страницы по ссылке</label>
+            <div class="url-row"><input id="urlInput" type="url" inputmode="url" placeholder="https://example.com/article"><button class="btn secondary" id="loadUrlBtn" type="button">Загрузить текст</button></div>
+            <p id="urlStatus" class="url-status" aria-live="polite">Поддерживаются общедоступные страницы. Некоторые сайты блокируют автоматическое чтение.</p>
+          </div>
+          <div class="input-foot"><span>Для более содержательной оценки желательно от 80 слов и 4 предложений.</span><button class="text-button" id="exampleBtn">Вставить пример ↗</button></div>
+          <button class="btn primary full" id="analyzeBtn">Проанализировать текст <span>→</span></button>
+        </div>
+        <div class="panel result-panel" id="resultPanel"><div class="empty-state" id="emptyState"><div class="empty-symbol">⌁</div><h3>Здесь появится результат</h3><p>Добавь текст, чтобы увидеть результат и разобраться, какие особенности повлияли на оценку.</p><div class="empty-line"></div><span>ВАЖНО: ИНДЕКС ≠ ВЕРОЯТНОСТЬ АВТОРСТВА</span></div>
+          <div id="analysisResult" hidden><div class="result-top"><span class="panel-kicker">РЕЗУЛЬТАТ АНАЛИЗА</span><span class="result-chip" id="reliability">—</span></div><div class="score-wrap"><div class="score-ring" id="scoreRing"><div><strong id="scoreValue">0</strong><small>индекс признаков</small></div></div><div class="score-copy"><h3 id="verdict">—</h3><p id="caveat">—</p></div></div><div class="signals-title"><b>Что повлияло на оценку</b><span>9 признаков · выше — больше шаблонных черт</span></div><div id="signals" class="signals-list"></div></div>
+        </div>
+      </div>
+      <p class="disclaimer">По одному тексту нельзя достоверно определить его автора. Человек может писать шаблонно, а нейросеть — вполне естественно. Поэтому результат показывает только особенности письма и не является доказательством.</p>
+    </section>
+
+    <section class="section learning-section" id="trainer">
+      <div class="section-heading"><div><div class="eyebrow">02 / ТРЕНАЖЁР</div><h2>Учись замечать <span>детали.</span></h2></div><p>Здесь собраны 50 коротких текстов разных жанров. Попробуй определить, какой из них больше похож на обычную человеческую речь, а какой — на ответ нейросети.</p></div>
+      <div class="learning-grid"><div class="panel trainer-panel"><div class="trainer-top"><span class="panel-kicker">ПРАКТИКА</span><span class="progress-label" id="trainerProgress">0 / 50</span></div><div class="progress-track"><i id="trainerProgressBar"></i></div><div class="sample-meta"><span id="trainerFeature">НАБЛЮДЕНИЕ</span><span id="trainerCounter">ПРИМЕР 01</span></div><blockquote id="trainerText">Загрузка примера…</blockquote><div class="answer-buttons"><button class="answer-btn human" id="humanBtn"><span>↗</span><b>Похоже, это написал человек</b></button><button class="answer-btn ai" id="aiBtn"><span>✳</span><b>Похоже, это написала нейросеть</b></button></div><div class="feedback" id="trainerFeedback" hidden></div><div class="trainer-controls"><button class="text-button" id="restartTrainer">Начать заново ↻</button><button class="btn primary" id="nextTrainer" disabled>Следующий пример →</button></div></div>
+        <div class="learning-aside"><div class="aside-number">50</div><h3>примеров<br>для практики</h3><p>В подборке поровну примеров двух стилей. Это упражнение на наблюдательность: происхождение каждого текста по его виду установить нельзя.</p><div class="aside-stat"><span class="stat-dot purple"></span> 25 примеров со стилем нейросети</div><div class="aside-stat"><span class="stat-dot green"></span> 25 примеров с живой манерой письма</div></div></div>
+    </section>
+
+    <section class="section test-section" id="test">
+      <div class="section-heading"><div><div class="eyebrow">03 / ПРОВЕРОЧНЫЙ ТЕСТ</div><h2>Проверь, чему <span>научился.</span></h2></div><p>В тест попадут 20 случайных примеров. После последнего вопроса ты увидишь результат и сможешь разобрать свои ответы.</p></div>
+      <div class="test-card panel" id="testStart"><div class="test-icon">◎</div><div><span class="panel-kicker">КОРОТКИЙ ТЕСТ</span><h3>20 вопросов · без повторов</h3><p>Для каждого отрывка выбери подходящий вариант. При новом прохождении набор примеров изменится.</p></div><button class="btn primary" id="startTest">Начать тест <span>→</span></button></div>
+      <div class="panel test-question" id="testQuestion" hidden><div class="test-top"><span class="panel-kicker" id="testNumber">ВОПРОС 1 / 20</span><span class="counter" id="testProgressText">0 отвечено</span></div><div class="progress-track"><i id="testProgressBar"></i></div><blockquote id="testText"></blockquote><div class="answer-buttons"><button class="answer-btn human" id="testHuman"><span>↗</span><b>Похоже, это написал человек</b></button><button class="answer-btn ai" id="testAi"><span>✳</span><b>Похоже, это написала нейросеть</b></button></div><div class="feedback" id="testFeedback" hidden></div><button class="btn primary next-test" id="nextTest" disabled>Дальше →</button></div>
+      <div class="panel test-results" id="testResults" hidden><div class="test-icon">✦</div><span class="panel-kicker">ТЕСТ ЗАВЕРШЁН</span><h3 id="testScoreTitle">Твой результат</h3><div class="big-score" id="testScore">—</div><p id="testScoreText"></p><div id="testReview" class="review-list"></div><button class="btn primary" id="retakeTest">Пройти ещё раз ↻</button></div>
+    </section>
+
+    <section class="download-section" id="download"><div class="download-inner"><div class="download-art"><div class="phone"><div class="phone-speaker"></div><div class="phone-screen"><div class="phone-logo">И</div><div class="phone-line wide"></div><div class="phone-line"></div><div class="phone-chart"><i></i><i></i><i></i><i></i><i></i></div><div class="phone-line wide"></div><div class="phone-line short"></div></div></div><div class="download-glow"></div></div><div class="download-copy"><div class="eyebrow">04 / ПРИЛОЖЕНИЕ</div><h2>ИИстина<br><span>в твоём телефоне.</span></h2><p>Установи приложение на телефон: проверка текста и тренажёр будут под рукой.</p><a class="btn light" id="apkDownload" href="downloads/iistina.apk" download>Скачать приложение <span>↓</span></a><div class="download-meta"><span>ДЛЯ ТЕЛЕФОНОВ С ВЕРСИИ 7.0</span></div></div></div></section>
+
+    <section class="section about-section"><div class="eyebrow">О ПРОЕКТЕ</div><div class="about-grid"><h2>Разобраться в тексте.<br><span>Увидеть, что за ним стоит.</span></h2><div><p>«ИИстина» — учебный проект о внимательном чтении. Он помогает замечать повторяющиеся обороты, особенности построения фраз и другие черты письменной речи.</p><p>Проверка опирается на языковые признаки. Она не определяет автора наверняка и не заменяет внимательное чтение.</p></div></div></section>
+  </main>
+  <footer><a class="brand" href="#home">ИИстина</a><span>Учебный проект · 2026</span><a href="#home">Наверх ↑</a></footer>
+  <script src="data.js"></script><script src="app.js"></script>
+</body></html>
